@@ -15,7 +15,7 @@ contract DSCEngine {
     error DSCEngine__NotEnoughCollateral();
     error DSCEngine__HealthyPosition();
     error DSCEngine__InsufficientDSCBalance();
-    
+
 
     /**
      * @notice The minimum collateralization ratio required (150%)
@@ -94,9 +94,6 @@ contract DSCEngine {
      * @notice Allows anyone to liquidate an undercollateralized position
      * @dev The liquidator must have enough DSC to repay the user's debt
      * @param user The address of the user whose position is being liquidated
-     * @custom:throws DSCEngine__HealthyPosition if the position is not undercollateralized
-     * @custom:throws DSCEngine__InsufficientDSCBalance if liquidator doesn't have enough DSC
-     * @custom:throws DSCEngine__TransferFailed if the ETH transfer to liquidator fails
      */
     function liquidate(address user) public {
         if (collatRatio(user) >= MIN_COLLATERAL_RATIO) {
